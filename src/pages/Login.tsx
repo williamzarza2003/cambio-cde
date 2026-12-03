@@ -33,7 +33,7 @@ export default function Login() {
       setError(
         error.message.toLowerCase().includes('fetch')
           ? 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'
-          : 'El email o la contraseña no coinciden. Revisalos y probá de nuevo.',
+          : 'Email o contraseña incorrectos. Revisalos y probá de nuevo.',
       )
     }
     setEnviando(false)
@@ -71,7 +71,7 @@ export default function Login() {
         </div>
         <p className="ingreso__pie">
           Sistema de caja para casas de cambio de Ciudad del Este.{' '}
-          <Link to="/acerca">Conocé el proyecto</Link>
+          <Link to="/acerca">Ver de qué se trata</Link>
         </p>
       </aside>
 
@@ -99,7 +99,7 @@ export default function Login() {
               Entrar con la cuenta demo
             </button>
             <p className="suave chico">
-              Rol cajero. La base es compartida: lo que cargues lo ven otros visitantes.
+              Entrás como cajero. La base es compartida: lo que cargues lo ven los demás.
             </p>
           </div>
         </form>

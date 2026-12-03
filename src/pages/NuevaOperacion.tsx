@@ -159,8 +159,8 @@ export default function NuevaOperacion() {
   const anular = async (id: number) => {
     const { error } = await supabase.from('operaciones').update({ anulada: true }).eq('id', id)
     if (error) {
-      setError(error.message)
-      avisar('No se pudo anular la operación', 'error')
+      setError(`No se pudo anular la operación N° ${id}: ${error.message}`)
+      avisar('No se pudo anular. Mirá el detalle arriba del botón Registrar.', 'error')
     } else {
       avisar(`Operación N° ${id} anulada`)
     }
@@ -173,9 +173,9 @@ export default function NuevaOperacion() {
     return (
       <div className="estado estado--error" role="alert">
         <h1>No pudimos leer el estado de la caja</h1>
-        <p>Puede ser la conexión a internet. Tus datos están guardados en el servidor.</p>
+        <p>Seguramente es la conexión a internet. Lo que ya registraste está guardado en el servidor.</p>
         <button className="boton boton--primario" onClick={() => { setEstadoCarga('cargando'); cargar() }}>
-          Reintentar
+          Volver a cargar
         </button>
       </div>
     )
@@ -193,7 +193,7 @@ export default function NuevaOperacion() {
         <div className="caja-cerrada">
           <Arqueo
             titulo="Saldo inicial"
-            descripcion={ultimoCierre ? 'Precargado con lo contado en el último cierre. Corregí lo que haga falta.' : undefined}
+            descripcion={ultimoCierre ? 'Ya está cargado lo que se contó en el último cierre. Corregí lo que no coincida.' : undefined}
             boton="Abrir caja" iniciales={ultimoCierre} onConfirmar={abrirCaja}
           />
           {resumen && (
@@ -242,7 +242,7 @@ export default function NuevaOperacion() {
       {cerrando && (
         <Arqueo
           titulo="Cierre de caja"
-          descripcion="Contá el efectivo de cada moneda. La diferencia se calcula contra lo que debería haber."
+          descripcion="Contá el efectivo de cada moneda. El sistema compara con lo que tendría que haber."
           boton="Confirmar cierre" esperados={saldos} requerido
           onConfirmar={cerrarCaja} onCancelar={() => setCerrando(false)}
         />
@@ -277,7 +277,7 @@ export default function NuevaOperacion() {
               </label>
             ))}
             {!divisas.length && !errorCotizaciones && <span className="esqueleto esqueleto--linea" />}
-            {errorCotizaciones && <p className="error">No se pudieron leer las cotizaciones.</p>}
+            {errorCotizaciones && <p className="error">No se pudieron leer las cotizaciones. Recargá la página.</p>}
           </fieldset>
 
           <label className="campo campo--monto">
@@ -311,8 +311,8 @@ export default function NuevaOperacion() {
             </span>
             <strong className="total-operacion__monto">{gs(estimado || 0)}</strong>
             <span className="total-operacion__detalle">
-              {tasa ? `${num(Number(monto) || 0)} ${moneda} × ${tasaTexto(moneda, tasa)}` : 'Sin cotización para esta moneda'}
-              {' · '}estimado; el total final lo calcula el sistema
+              {tasa ? `${num(Number(monto) || 0)} ${moneda} × ${tasaTexto(moneda, tasa)}` : 'Falta la cotización de esta moneda'}
+              {' · '}es un estimado, el total final lo calcula el sistema
             </span>
           </div>
 
@@ -336,7 +336,7 @@ export default function NuevaOperacion() {
       <section className="panel" aria-labelledby="titulo-movimientos">
         <h2 id="titulo-movimientos">Operaciones de esta caja</h2>
         {operaciones.length === 0 ? (
-          <p className="vacio">Todavía no registraste operaciones en esta caja. La primera aparece acá.</p>
+          <p className="vacio">Todavía no hay operaciones en esta caja. Cuando registres una, aparece acá.</p>
         ) : (
           <table className="tabla tabla--apilable">
             <thead>
