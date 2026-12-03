@@ -32,7 +32,7 @@ export default function Cotizaciones() {
     setGuardando(true)
     const { error } = await supabase.from('cotizaciones').insert({ moneda, compra: c, venta: v })
     setGuardando(false)
-    if (error) return setMsg(`No se pudo guardar: ${error.message}`)
+    if (error) return setMsg(`No se guardó la cotización. Revisá la conexión y probá de nuevo. Detalle: ${error.message}`)
     setCompra('')
     setVenta('')
     avisar(`Cotización de ${moneda} actualizada. La pantalla TV ya la muestra.`)
@@ -51,7 +51,7 @@ export default function Cotizaciones() {
       {error && (
         <div className="estado estado--error" role="alert">
           <p>No se pudieron leer las cotizaciones. {error}</p>
-          <button className="boton boton--secundario" onClick={recargar}>Reintentar</button>
+          <button className="boton boton--secundario" onClick={recargar}>Volver a cargar</button>
         </div>
       )}
 

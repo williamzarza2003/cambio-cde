@@ -16,7 +16,7 @@ new.cotizacion := case when new.tipo = 'compra'
 new.monto_pyg  := round(new.monto_divisa * new.cotizacion);
 new.cajero_id  := auth.uid();`
 
-/** Presentación pública del proyecto, pensada para quien llega desde un portafolio. */
+/** Presentación pública del proyecto, para quien llega desde un portafolio. */
 export default function Acerca() {
   const { cotizaciones } = useCotizaciones({ enVivo: true })
   const filas = cotizaciones.filter((c) => c.moneda !== 'PYG')
@@ -42,24 +42,23 @@ export default function Acerca() {
         <section className="acerca__portada">
           <div className="acerca__ancho acerca__portada-grilla">
             <div>
-              <h1>La caja de una casa de cambios, de la vereda al arqueo.</h1>
+              <h1>Sistema de caja para casas de cambio de CDE.</h1>
               <p className="acerca__bajada">
-                Cotizaciones, compra y venta de divisas, apertura y cierre de caja con conteo de efectivo,
-                y la pizarra para la TV del local. Hecho para el ritmo de las casas de cambio del
-                centro de Ciudad del Este.
+                El cajero registra compras y ventas de dólares, reales, pesos y euros. Al final del día
+                cuenta la plata y cierra la caja. Las cotizaciones salen en una pizarra para la TV del local.
               </p>
               <div className="fila">
                 <Link to="/login" className="boton boton--primario boton--grande">Probar la demo</Link>
                 <a href="/pantalla" className="boton boton--secundario boton--grande">Ver la pantalla TV</a>
               </div>
               <p className="suave chico">
-                Entrás con un botón, sin registrarte. La cuenta demo tiene rol cajero.
+                No hace falta registrarse. Entrás como cajero.
               </p>
             </div>
 
             <figure className="mini-tablero mini-tablero--grande" aria-label="Cotizaciones en vivo de la demo">
               <p className="mini-tablero__titulo">
-                <span className="punto-vivo" aria-hidden="true" /> En vivo desde la base de la demo
+                <span className="punto-vivo" aria-hidden="true" /> Cotizaciones de la demo, en vivo
               </p>
               <div className="mini-tablero__fila mini-tablero__fila--titulos" aria-hidden="true">
                 <span />
@@ -80,27 +79,27 @@ export default function Acerca() {
 
         <section className="acerca__seccion">
           <div className="acerca__ancho">
-            <h2>Tres pantallas, un mostrador</h2>
+            <h2>Cómo se ve</h2>
             <div className="capturas">
               <figure>
-                <img src="/capturas/operacion.webp" alt="Panel del cajero con una venta de dólares cargada y el total en guaraníes destacado" width={1200} height={750} loading="lazy" />
+                <img src="/capturas/operacion.webp" alt="Panel del cajero con una venta de dólares cargada y el total en guaraníes en grande" width={1200} height={750} loading="lazy" />
                 <figcaption>
-                  <strong>Operaciones.</strong> El cajero carga una compra o venta con el teclado y ve el total en
-                  guaraníes antes de confirmar.
+                  <strong>Operaciones.</strong> El cajero carga la compra o la venta con el teclado y ve el total en
+                  guaraníes antes de registrarla.
                 </figcaption>
               </figure>
               <figure>
-                <img src="/capturas/pantalla.webp" alt="Pizarra de cotizaciones para la TV con fichas tipo split-flap" width={1200} height={675} loading="lazy" />
+                <img src="/capturas/pantalla.webp" alt="Pizarra de cotizaciones en la TV, con fichas que giran cuando cambia un precio" width={1200} height={675} loading="lazy" />
                 <figcaption>
-                  <strong>Pizarra para la TV.</strong> Pública, sin login. Las fichas giran solo cuando cambia
-                  una cotización.
+                  <strong>Pizarra para la TV.</strong> Se abre sin login. Una ficha gira solo cuando cambia
+                  la cotización.
                 </figcaption>
               </figure>
               <figure>
-                <img src="/capturas/arqueo.webp" alt="Ticket de arqueo de cierre con esperado, contado y diferencia por moneda" width={1100} height={726} loading="lazy" />
+                <img src="/capturas/arqueo.webp" alt="Ticket de cierre de caja con lo esperado, lo contado y la diferencia de cada moneda" width={1100} height={726} loading="lazy" />
                 <figcaption>
-                  <strong>Arqueo.</strong> Al cerrar la caja se cuenta el efectivo y sale un ticket de 80 mm con las
-                  diferencias.
+                  <strong>Arqueo.</strong> Para cerrar la caja se cuenta el efectivo. Sale un ticket de 80 mm con lo que
+                  sobra o falta.
                 </figcaption>
               </figure>
             </div>
@@ -115,23 +114,22 @@ export default function Acerca() {
                 <div>
                   <dt>La plata se calcula en PostgreSQL</dt>
                   <dd>
-                    Triggers toman la cotización vigente, calculan el total en guaraníes y registran los
-                    movimientos de caja. El navegador solo muestra un estimado: un cliente modificado no puede
-                    inventar montos.
+                    Un trigger toma la cotización vigente y calcula el total en guaraníes. El navegador solo
+                    muestra un estimado, así nadie puede cambiar un monto desde la consola.
                   </dd>
                 </div>
                 <div>
                   <dt>Row Level Security en todas las tablas</dt>
                   <dd>
-                    El cajero opera; solo el administrador carga cotizaciones y anula. La pantalla TV lee
-                    cotizaciones sin sesión, y nada más.
+                    El cajero registra operaciones. Solo el administrador carga cotizaciones y anula. La
+                    pantalla TV puede leer las cotizaciones sin sesión, nada más.
                   </dd>
                 </div>
                 <div>
                   <dt>Nada se borra</dt>
                   <dd>
-                    Una anulación genera movimientos inversos. La caja se abre y se cierra solo con funciones
-                    que exigen el conteo de efectivo.
+                    Anular una operación no la borra: se cargan los mismos movimientos al revés. Para abrir o
+                    cerrar la caja hay que cargar el conteo de efectivo.
                   </dd>
                 </div>
               </dl>
@@ -152,7 +150,7 @@ export default function Acerca() {
             <div>
               <h2>Quién lo hizo</h2>
               <p>
-                William Zarza, estudiante de Ingeniería en Informática en la Universidad Privada del Este.{' '}
+                Lo hice yo, William Zarza. Estudio Ingeniería en Informática en la Universidad Privada del Este.{' '}
                 <a className="enlace" href="https://github.com/williamzarza2003">GitHub</a> ·{' '}
                 <a className="enlace" href="https://www.linkedin.com/in/william-zarza-293792451/">LinkedIn</a>
               </p>
