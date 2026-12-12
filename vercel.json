@@ -1,3 +1,4 @@
 {
+  "git": { "deploymentEnabled": { "hosting-cloudflare": false } },
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
