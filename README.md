@@ -4,11 +4,11 @@
 
 Sistema de caja para una casa de cambios de Ciudad del Este. El cajero registra compras y ventas de divisas, abre y cierra la caja contando el efectivo, y las cotizaciones se muestran en la TV del local.
 
-Demo: https://cambio-cde-delta.vercel.app  
+Demo: https://cambio-cde.pages.dev  
 Usuario demo (rol cajero): `demo@cambiocde.com` · contraseña `demo1234`  
-Pantalla TV pública: https://cambio-cde-delta.vercel.app/pantalla  
+Pantalla TV pública: https://cambio-cde.pages.dev/pantalla  
 La base de la demo es compartida: lo que cargues lo ven los demás visitantes. El usuario demo no puede anular operaciones, cargar cotizaciones ni cambiar su contraseña.  
-Presentación del proyecto: https://cambio-cde-delta.vercel.app/acerca
+Presentación del proyecto: https://cambio-cde.pages.dev/acerca
 
 ![Pizarra de cotizaciones en la TV del local, con fichas que giran](public/capturas/pantalla.webp)
 
@@ -30,7 +30,7 @@ Presentación del proyecto: https://cambio-cde-delta.vercel.app/acerca
 
 ## Tecnologías
 
-React 19 · TypeScript · Vite · React Router · Supabase (PostgreSQL, Auth, Row Level Security) · Vercel
+React 19 · TypeScript · Vite · React Router · Supabase (PostgreSQL, Auth, Row Level Security) · Cloudflare Pages
 
 ## Diseño
 
@@ -83,10 +83,10 @@ William Zarza. Estudio Ingeniería en Informática en la Universidad Privada del
 
 Cambio CDE is a cash register app for a currency exchange shop in Ciudad del Este, Paraguay. The cashier records when the shop buys or sells foreign currency. The cash drawer opens and closes with a cash count. The exchange rates show on a TV in the shop.
 
-Demo: https://cambio-cde-delta.vercel.app  
+Demo: https://cambio-cde.pages.dev  
 Demo user (cashier role): `demo@cambiocde.com` · password `demo1234`  
-TV board: https://cambio-cde-delta.vercel.app/pantalla  
-Project page: https://cambio-cde-delta.vercel.app/acerca  
+TV board: https://cambio-cde.pages.dev/pantalla  
+Project page: https://cambio-cde.pages.dev/acerca  
 The demo database is shared. Other visitors can see what you add. The demo user cannot void operations, load rates or change its password.
 
 ### What it does
@@ -107,7 +107,7 @@ The demo database is shared. Other visitors can see what you add. The demo user 
 - The drawer opens and closes only with database functions (`abrir_caja`, `cerrar_caja`). You cannot close it without the cash count.
 - A void does not delete data. It adds the same movements in reverse.
 
-Stack: React 19, TypeScript, Vite, React Router, Supabase (PostgreSQL, Auth, Row Level Security, Realtime), Vercel, Vitest.
+Stack: React 19, TypeScript, Vite, React Router, Supabase (PostgreSQL, Auth, Row Level Security, Realtime), Cloudflare Pages, Vitest.
 
 ### Run it
 
